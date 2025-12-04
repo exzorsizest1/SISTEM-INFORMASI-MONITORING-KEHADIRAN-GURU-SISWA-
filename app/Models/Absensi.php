@@ -15,6 +15,6 @@ class Absensi extends Model
     // Relasi ke User (Setiap absen milik satu siswa)
     public function user()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id');
     }
 }

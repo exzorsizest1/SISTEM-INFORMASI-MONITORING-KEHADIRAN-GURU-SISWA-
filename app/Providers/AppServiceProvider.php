@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Route; // Tambahkan baris ini untuk mengimpor Route
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -11,7 +12,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Register service container bindings (jika diperlukan)
     }
 
     /**
@@ -19,6 +20,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Mendaftarkan middleware untuk grup 'admin'
+        Route::middlewareGroup('admin', [
+            \App\Http\Middleware\IsAdmin::class,
+        ]);
     }
 }

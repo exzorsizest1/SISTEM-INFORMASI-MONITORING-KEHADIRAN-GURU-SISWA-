@@ -9,7 +9,13 @@ use App\Models\Siswa;
 use Carbon\Carbon;
 
 class AbsensiController extends Controller
-{
+{   
+            public function user()
+        {
+            return $this->belongsTo(User::class);
+        }
+
+
     public function scan(Request $request)
     {
         // 1. Validasi request
